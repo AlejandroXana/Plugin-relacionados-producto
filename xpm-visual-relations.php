@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Plugin Name: XPM Visual Relations
  * Plugin URI: https://example.com/xpm-visual-relations
