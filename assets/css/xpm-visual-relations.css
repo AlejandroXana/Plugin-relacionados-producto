@@ -1,0 +1,218 @@
+/**
+ * XPM Visual Relations - Styles
+ *
+ * Responsive grid styles for displaying related items
+ */
+
+/* ================================
+   CSS Custom Properties (Variables)
+   ================================ */
+:root {
+    --xpm-vr-gap: 24px;
+    --xpm-vr-card-radius: 12px;
+    --xpm-vr-card-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --xpm-vr-card-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --xpm-vr-transition: 0.3s ease;
+    --xpm-vr-overlay-color: rgba(0, 0, 0, 0.4);
+    --xpm-vr-title-color: #1a1a1a;
+    --xpm-vr-title-size: 0.95rem;
+    --xpm-vr-bg-color: #ffffff;
+    --xpm-vr-empty-color: #666666;
+}
+
+/* ================================
+   Grid Layout
+   ================================ */
+.xpm-vr-grid {
+    display: grid;
+    gap: var(--xpm-vr-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* Column variations */
+.xpm-vr-grid--cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.xpm-vr-grid--cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.xpm-vr-grid--cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+/* ================================
+   Card Component
+   ================================ */
+.xpm-vr-card {
+    background: var(--xpm-vr-bg-color);
+    border-radius: var(--xpm-vr-card-radius);
+    box-shadow: var(--xpm-vr-card-shadow);
+    overflow: hidden;
+    transition: transform var(--xpm-vr-transition),
+                box-shadow var(--xpm-vr-transition);
+}
+
+.xpm-vr-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--xpm-vr-card-shadow-hover);
+}
+
+/* Card Link */
+.xpm-vr-card__link {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.xpm-vr-card__link:hover,
+.xpm-vr-card__link:focus {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Image Wrapper */
+.xpm-vr-card__image-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+.xpm-vr-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--xpm-vr-transition);
+}
+
+.xpm-vr-card:hover .xpm-vr-card__image {
+    transform: scale(1.05);
+}
+
+/* Overlay */
+.xpm-vr-card__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--xpm-vr-overlay-color);
+    opacity: 0;
+    transition: opacity var(--xpm-vr-transition);
+}
+
+.xpm-vr-card:hover .xpm-vr-card__overlay {
+    opacity: 1;
+}
+
+/* Card Content */
+.xpm-vr-card__content {
+    padding: 16px;
+}
+
+.xpm-vr-card__title {
+    margin: 0;
+    font-size: var(--xpm-vr-title-size);
+    font-weight: 600;
+    color: var(--xpm-vr-title-color);
+    line-height: 1.4;
+    text-align: center;
+    /* Truncate long titles */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* ================================
+   Empty State
+   ================================ */
+.xpm-vr-empty {
+    padding: 32px;
+    text-align: center;
+    background: #f9f9f9;
+    border-radius: var(--xpm-vr-card-radius);
+    border: 1px dashed #ddd;
+}
+
+.xpm-vr-empty p {
+    margin: 0;
+    color: var(--xpm-vr-empty-color);
+    font-size: 0.9rem;
+}
+
+/* ================================
+   Responsive Breakpoints
+   ================================ */
+
+/* Tablet (768px and below) */
+@media (max-width: 768px) {
+    :root {
+        --xpm-vr-gap: 16px;
+    }
+
+    .xpm-vr-grid--cols-3,
+    .xpm-vr-grid--cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .xpm-vr-card__content {
+        padding: 12px;
+    }
+
+    .xpm-vr-card__title {
+        font-size: 0.875rem;
+    }
+}
+
+/* Mobile (480px and below) */
+@media (max-width: 480px) {
+    :root {
+        --xpm-vr-gap: 12px;
+        --xpm-vr-card-radius: 8px;
+    }
+
+    .xpm-vr-grid--cols-2,
+    .xpm-vr-grid--cols-3,
+    .xpm-vr-grid--cols-4 {
+        grid-template-columns: 1fr;
+    }
+
+    .xpm-vr-card__image-wrapper {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* ================================
+   Accessibility
+   ================================ */
+.xpm-vr-card__link:focus {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+}
+
+.xpm-vr-card__link:focus-visible {
+    outline: 2px solid #0066cc;
+    outline-offset: 2px;
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .xpm-vr-card,
+    .xpm-vr-card__image,
+    .xpm-vr-card__overlay {
+        transition: none;
+    }
+
+    .xpm-vr-card:hover {
+        transform: none;
+    }
+
+    .xpm-vr-card:hover .xpm-vr-card__image {
+        transform: none;
+    }
+}
