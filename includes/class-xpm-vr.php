@@ -47,6 +47,34 @@ class XPM_VR {
     private $admin = null;
 
     /**
+     * Block CPT instance
+     *
+     * @var XPM_VR_Block_CPT|null
+     */
+    private $block_cpt = null;
+
+    /**
+     * Block Editor instance
+     *
+     * @var XPM_VR_Block_Editor|null
+     */
+    private $block_editor = null;
+
+    /**
+     * Block AJAX instance
+     *
+     * @var XPM_VR_Block_Ajax|null
+     */
+    private $block_ajax = null;
+
+    /**
+     * Block Shortcode instance
+     *
+     * @var XPM_VR_Block_Shortcode|null
+     */
+    private $block_shortcode = null;
+
+    /**
      * Get singleton instance
      *
      * @return XPM_VR
@@ -76,6 +104,11 @@ class XPM_VR {
         $this->renderer   = new XPM_VR_Renderer();
         $this->shortcodes = new XPM_VR_Shortcodes( $this->renderer );
 
+        // Initialize Block AJAX (needs renderer) - only in admin
+        if ( is_admin() ) {
+            $this->block_ajax = new XPM_VR_Block_Ajax( $this->renderer );
+        }
+
         // Register hooks
         $this->register_hooks();
     }
@@ -84,13 +117,28 @@ class XPM_VR {
      * Load required dependencies
      */
     private function load_dependencies() {
+        // Core classes
         require_once XPM_VR_PATH . 'includes/class-xpm-vr-renderer.php';
         require_once XPM_VR_PATH . 'includes/class-xpm-vr-shortcodes.php';
 
-        // Load admin class only in admin context
+        // Block Visual Editor classes
+        require_once XPM_VR_PATH . 'includes/class-xpm-vr-block-cpt.php';
+        require_once XPM_VR_PATH . 'includes/class-xpm-vr-block-shortcode.php';
+
+        // Initialize Block CPT (needs to be early for init hook)
+        $this->block_cpt = new XPM_VR_Block_CPT();
+
+        // Initialize Block Shortcode
+        $this->block_shortcode = new XPM_VR_Block_Shortcode();
+
+        // Load admin classes only in admin context
         if ( is_admin() ) {
             require_once XPM_VR_PATH . 'includes/class-xpm-vr-admin.php';
-            $this->admin = new XPM_VR_Admin();
+            require_once XPM_VR_PATH . 'includes/class-xpm-vr-block-editor.php';
+            require_once XPM_VR_PATH . 'includes/class-xpm-vr-block-ajax.php';
+
+            $this->admin        = new XPM_VR_Admin();
+            $this->block_editor = new XPM_VR_Block_Editor();
         }
     }
 

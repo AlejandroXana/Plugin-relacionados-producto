@@ -1,0 +1,575 @@
+/**
+ * XPM Visual Relations - Block Editor Styles
+ *
+ * Admin styles for the visual block editor
+ */
+
+/* ================================
+   Editor Wrapper (Split View)
+   ================================ */
+.xpm-vr-editor-wrapper {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    gap: 24px;
+    margin: -12px;
+    min-height: 600px;
+}
+
+/* ================================
+   Left Panel (Configuration)
+   ================================ */
+.xpm-vr-editor-left {
+    background: #f6f7f7;
+    border-right: 1px solid #ddd;
+    padding: 16px;
+    overflow-y: auto;
+    max-height: calc(100vh - 200px);
+}
+
+/* ================================
+   Right Panel (Preview)
+   ================================ */
+.xpm-vr-editor-right {
+    padding: 16px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+}
+
+.xpm-vr-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 16px;
+}
+
+.xpm-vr-preview-header .dashicons {
+    color: #2271b1;
+}
+
+/* Preview Tabs */
+.xpm-vr-preview-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #ddd;
+}
+
+.xpm-vr-preview-tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 16px;
+    border: none;
+    background: transparent;
+    color: #50575e;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: color 0.2s, border-color 0.2s;
+}
+
+.xpm-vr-preview-tab:hover {
+    color: #1d2327;
+}
+
+.xpm-vr-preview-tab.is-active {
+    color: #2271b1;
+    border-bottom-color: #2271b1;
+}
+
+.xpm-vr-preview-tab .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.xpm-vr-preview-tab.is-active .dashicons {
+    color: #2271b1;
+}
+
+.xpm-vr-preview-content {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    min-height: 400px;
+}
+
+.xpm-vr-preview-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #999;
+    text-align: center;
+}
+
+.xpm-vr-preview-placeholder .dashicons {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.xpm-vr-preview-placeholder p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Loading state */
+.xpm-vr-preview-loading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+}
+
+.xpm-vr-preview-loading::after {
+    content: '';
+    width: 32px;
+    height: 32px;
+    border: 3px solid #f0f0f1;
+    border-top-color: #2271b1;
+    border-radius: 50%;
+    animation: xpm-vr-spin 0.8s linear infinite;
+}
+
+@keyframes xpm-vr-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ================================
+   Sections
+   ================================ */
+.xpm-vr-section {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    overflow: hidden;
+}
+
+.xpm-vr-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 14px;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+    font-size: 13px;
+    font-weight: 600;
+    color: #1d2327;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.xpm-vr-section-header:hover {
+    background: #f0f0f1;
+}
+
+.xpm-vr-section-header .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: #2271b1;
+}
+
+.xpm-vr-section-header .xpm-vr-section-title {
+    flex: 1;
+}
+
+.xpm-vr-section-header .xpm-vr-section-toggle {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: #787c82;
+    transition: transform 0.2s;
+}
+
+.xpm-vr-section.is-collapsed .xpm-vr-section-header {
+    border-bottom: none;
+}
+
+.xpm-vr-section.is-collapsed .xpm-vr-section-header .xpm-vr-section-toggle {
+    transform: rotate(-90deg);
+}
+
+.xpm-vr-section-content {
+    padding: 14px;
+    transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.2s ease;
+    overflow: hidden;
+}
+
+.xpm-vr-section.is-collapsed .xpm-vr-section-content {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    opacity: 0;
+}
+
+/* Shortcode Section */
+.xpm-vr-section-shortcode {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.xpm-vr-section-shortcode .xpm-vr-section-header {
+    background: transparent;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+.xpm-vr-section-shortcode .xpm-vr-section-header .dashicons {
+    color: #fff;
+}
+
+.xpm-vr-section-shortcode .xpm-vr-section-content {
+    padding: 16px;
+}
+
+.xpm-vr-shortcode-display {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.xpm-vr-shortcode-display code {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.xpm-vr-copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: #fff !important;
+    color: #667eea !important;
+    border: none !important;
+    padding: 8px 14px !important;
+    border-radius: 6px !important;
+    font-weight: 600;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.xpm-vr-copy-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.xpm-vr-copy-btn .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.xpm-vr-shortcode-notice {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 13px;
+    margin: 0;
+    font-style: italic;
+}
+
+/* ================================
+   Form Fields
+   ================================ */
+.xpm-vr-field {
+    margin-bottom: 14px;
+}
+
+.xpm-vr-field:last-child {
+    margin-bottom: 0;
+}
+
+.xpm-vr-field > label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #50575e;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.xpm-vr-field-inline label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+    cursor: pointer;
+}
+
+.xpm-vr-field-inline input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Select fields */
+.xpm-vr-field select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 13px;
+}
+
+/* Columns group */
+.xpm-vr-columns-group {
+    display: flex;
+    gap: 8px;
+}
+
+.xpm-vr-columns-group select {
+    flex: 1;
+    text-align: center;
+}
+
+/* Range slider */
+.xpm-vr-range-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.xpm-vr-range-wrapper input[type="range"] {
+    flex: 1;
+    height: 4px;
+    -webkit-appearance: none;
+    background: #ddd;
+    border-radius: 2px;
+    outline: none;
+}
+
+.xpm-vr-range-wrapper input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #2271b1;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.15s;
+}
+
+.xpm-vr-range-wrapper input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.1);
+}
+
+.xpm-vr-range-value {
+    min-width: 50px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #2271b1;
+    text-align: right;
+}
+
+/* Color picker adjustments */
+.xpm-vr-field .wp-picker-container {
+    display: flex;
+    align-items: center;
+}
+
+.xpm-vr-field .wp-picker-container .wp-color-result {
+    margin: 0 8px 0 0;
+}
+
+/* ================================
+   Relation Fields
+   ================================ */
+.xpm-vr-relation-field {
+    padding: 12px;
+    background: #f9f9f9;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    border: 1px solid #eee;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.xpm-vr-relation-field:last-child {
+    margin-bottom: 0;
+}
+
+.xpm-vr-relation-field:has(input:checked) {
+    border-color: #2271b1;
+    background: #f0f6fc;
+}
+
+.xpm-vr-relation-toggle label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.xpm-vr-relation-toggle input[type="checkbox"] {
+    margin: 0;
+}
+
+.xpm-vr-relation-source {
+    display: none;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.xpm-vr-relation-source.is-visible,
+.xpm-vr-empty-options.is-visible {
+    display: block;
+}
+
+.xpm-vr-empty-options {
+    display: none;
+    margin-top: 12px;
+}
+
+.xpm-vr-empty-options input[type="text"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+.xpm-vr-relation-source select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* ================================
+   Preview Grid (Embedded Styles)
+   ================================ */
+.xpm-vr-preview-content .xpm-vr-grid {
+    margin: 0;
+}
+
+/* Empty state in preview */
+.xpm-vr-preview-content .xpm-vr-empty {
+    background: #f9f9f9;
+}
+
+/* ================================
+   Responsive
+   ================================ */
+@media (max-width: 1200px) {
+    .xpm-vr-editor-wrapper {
+        grid-template-columns: 340px 1fr;
+    }
+}
+
+@media (max-width: 960px) {
+    .xpm-vr-editor-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+    }
+
+    .xpm-vr-editor-left {
+        max-height: none;
+        border-right: none;
+        border-bottom: 1px solid #ddd;
+    }
+
+    .xpm-vr-editor-right {
+        min-height: 400px;
+    }
+}
+
+/* ================================
+   Copy Button States
+   ================================ */
+.xpm-vr-copy-btn.copied {
+    background: #46b450 !important;
+    color: #fff !important;
+}
+
+.xpm-vr-copy-btn.copied .dashicons::before {
+    content: '\f147'; /* checkmark */
+}
+
+/* ================================
+   Accessibility
+   ================================ */
+.xpm-vr-section-header:focus,
+.xpm-vr-relation-toggle label:focus-within {
+    outline: 2px solid #2271b1;
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .xpm-vr-preview-loading::after,
+    .xpm-vr-range-wrapper input[type="range"]::-webkit-slider-thumb,
+    .xpm-vr-copy-btn {
+        transition: none;
+        animation: none;
+    }
+}
+
+/* ================================
+   Sidebar Shortcode Metabox
+   ================================ */
+.xpm-vr-shortcode-sidebar {
+    padding: 0;
+}
+
+.xpm-vr-shortcode-copy-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.xpm-vr-shortcode-code-sidebar {
+    display: block;
+    background: #f0f0f1;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    word-break: break-all;
+    border: 1px solid #ddd;
+}
+
+.xpm-vr-copy-btn-sidebar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.xpm-vr-copy-btn-sidebar .dashicons {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+}
+
+.xpm-vr-copy-btn-sidebar.copied {
+    background: #46b450 !important;
+    border-color: #46b450 !important;
+    color: #fff !important;
+}
